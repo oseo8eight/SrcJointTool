@@ -1,0 +1,56 @@
+{
+    "RootDirectory": ".",
+
+    "IncludeDirectories": [
+        "src",
+        "include",
+        "configs"
+    ],
+
+    "IncludeFiles": [
+        "CMakeLists.txt"
+    ],
+
+    "IncludeExtensions": [
+        ".c",
+        ".h",
+        ".cpp",
+        ".hpp",
+        ".cc",
+        ".hh",
+        ".cxx",
+        ".hxx",
+        ".cs",
+        ".py",
+        ".java",
+        ".js",
+        ".ts",
+        ".json",
+        ".xml",
+        ".html",
+        ".css",
+        ".ps1",
+        ".cmake",
+        ".txt"
+    ],
+
+    "ExcludeDirectories": [
+        "build",
+        "Debug",
+        "Release",
+        ".git"
+    ],
+
+    "ExcludeFiles": [
+        "lv_conf_internal.h",
+        "temporary.c"
+    ],
+
+    "OutputDirectory": "output",
+
+    "GenerateVersionedSource": true,
+    "GenerateDirectoryTree": true,
+
+    "VersionPrefix": "Source_",
+    "VersionDigits": 3
+}
