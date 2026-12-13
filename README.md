@@ -40,6 +40,75 @@ SHA-256によるファイル変更検出機能を備えており、ソースコ�
 
 追加のPowerShellモジュールは必要ありません。
 
+## How to Use
+
+### 1. Prepare Files
+
+以下のファイルを同じフォルダに配置します。
+
+```text
+SourceCodeMerger/
+├── joint.ps1
+├── config.json
+└── run.bat
+```
+
+### 2. Configure Settings
+
+`config.json` を編集し、収集対象のフォルダ・ファイルや除外対象などを設定します。
+
+設定の詳細については [Configuration](#configuration) を参照してください。
+
+### 3. Create a Batch File (Recommended)
+
+毎回PowerShellを起動してコマンドを入力する必要がないように、実行用のBATファイルを作成することをおすすめします。
+
+`run.bat` という名前でファイルを作成し、以下の内容を記述してください。
+
+```bat
+@echo off
+chcp 65001 > nul
+title Source Code Merger
+
+cd /d "%~dp0"
+
+echo.
+echo ==========================================
+echo       Source Code Merger
+echo ==========================================
+echo.
+echo [START] ソースコードの結合を開始します...
+echo.
+
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0joint.ps1"
+
+if errorlevel 1 (
+    echo.
+    echo [ERROR] 処理中にエラーが発生しました。
+) else (
+    echo.
+    echo [SUCCESS] すべての処理が完了しました。
+)
+
+echo.
+echo ==========================================
+echo   Enterキーで終了します
+echo ==========================================
+pause > nul
+```
+
+### 4. Run
+
+作成した `run.bat` をダブルクリックすると、ソースコードの収集・変更検出・統合ファイルの生成が実行されます。
+
+処理が完了すると、結果が表示されます。
+
+### 5. Check Output
+
+実行後、設定した出力フォルダを確認してください。
+
+ソースコードに変更があった場合、新しい統合ファイルが生成されます。
+
 ## Directory Structure
 
 ```text
